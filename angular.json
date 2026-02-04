@@ -54,6 +54,10 @@
               }
             ],
             "styles": [
+              "src/styles/_variable.scss",
+              "src/styles/_form.scss",
+              "src/styles/_link.scss",
+              "src/styles/_reset.scss",
               "src/styles.scss"
             ],
             "scripts": []
