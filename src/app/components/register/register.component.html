@@ -1,0 +1,60 @@
+<div class="register form-template">
+    <div class="form-template__container">
+        <img src="bookhub.png" alt="logo-site">
+        <div class="form__container card">
+            <h2 class="title">{{ title }}</h2>
+            <form class="form" [formGroup]="registerForm" (ngSubmit)="onSubmit()">
+
+                <div class="form-group">
+                    <label>Nom</label>
+                    <input type="text" formControlName="lastname" placeholder="Votre nom">
+                    <span class=" error-field required-field"
+                          *ngIf="submitted && registerForm.get('lastname')?.errors?.['required']">
+                Nom requis</span>
+                    <span class="error-field required-field"
+                          *ngIf="submitted && registerForm.get('lastname')?.errors?.['maxLength']">
+                Le nom est de 100 caractères maximum</span>
+                </div>
+                <div class="form-group">
+                    <label>Prénom</label>
+                    <input type="text" formControlName="firstname" placeholder="Votre prénom">
+                    <span class=" error-field required-field"
+                          *ngIf="submitted && registerForm.get('firstname')?.errors?.['required']">
+                Prénom requis</span>
+                    <span class="error-field required-field"
+                          *ngIf="submitted && registerForm.get('firstname')?.errors?.['maxLength']">
+                Le prénom est de 100 caractères maximum</span>
+                </div>
+                <div class="form-group">
+                    <label>Téléphone</label>
+                    <input type="tel" formControlName="phone" placeholder="Votre numéro de téléphone">
+                    <span class="error-field required-field"
+                          *ngIf="submitted && registerForm.get('phone')?.errors?.['pattern']">
+                Le numéro doit être au format 00 00 00 00 00</span>
+                </div>
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" formControlName="email" placeholder="Votre email">
+                    <span class=" error-field required-field"
+                          *ngIf="submitted && registerForm.get('email')?.errors?.['required']">
+                Adresse email requise</span>
+                    <span class="error-field required-field"
+                          *ngIf="submitted && registerForm.get('email')?.errors?.['email']">
+                Adresse email invalide</span>
+                </div>
+
+                <div class="form-group">
+                    <label>Mot de passe</label>
+                    <input type="password" formControlName="password" placeholder="Votre mot de passe">
+                    <span class="error-field required-field"
+                          *ngIf="submitted && registerForm.get('password')?.errors?.['required']">
+                Mot de passe requis</span>
+                    <span class="error-field required-field"
+                          *ngIf="submitted && registerForm.get('password')?.errors?.['minlength']">
+                Mot de passe de 10 caractère min</span>
+                </div>
+                <button class="btn btn-primary" type="submit">Inscription</button>
+            </form>
+        </div>
+    </div>
+</div>

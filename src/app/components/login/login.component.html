@@ -1,13 +1,12 @@
-<div class="login">
-    <div class="login__container">
-        <div class="form">
+<div class="login form-template">
+    <div class="form-template__container">
             <img src="bookhub.png" alt="logo-site">
             <div class="form__container card">
                 <h2 class="title">{{ title }}</h2>
                 <form class="form" [formGroup]="loginForm" (ngSubmit)="onSubmit()">
                     <div class="form-group">
                         <label>Email</label>
-                        <input type="email" formControlName="email">
+                        <input type="email" formControlName="email" placeholder="Votre email">
                         <span class=" error-field required-field" *ngIf="submitted && loginForm.get('email')?.errors?.['required']">
                 Adresse email requise</span>
                         <span class="error-field required-field" *ngIf="submitted && loginForm.get('email')?.errors?.['email']">
@@ -16,20 +15,16 @@
 
                     <div class="form-group">
                         <label>Mot de passe</label>
-                        <input type="password" formControlName="password">
+                        <input type="password" formControlName="password" placeholder="Votre mot de passe">
                         <span class="error-field required-field" *ngIf="submitted && loginForm.get('password')?.errors?.['required']">
                 Mot de passe requis</span>
                         <span class="error-field required-field" *ngIf="submitted && loginForm.get('password')?.errors?.['minlength']">
                 Mot de passe de 10 caractère min</span>
                     </div>
                     <button class="btn btn-primary" type="submit" >Connexion</button>
+                    <a class="link link-orange" routerLink="/register">Vous n'avez pas encore de compte? Inscrivez-vous</a>
                 </form>
 
-               <!-- <div class="debug">{{ loginForm.value | json }}</div>-->
-
-                <a class="link link-orange" href="">Vous n'avez pas encore de compte? Inscrivez-vous</a>
             </div>
-
         </div>
-    </div>
 </div>
