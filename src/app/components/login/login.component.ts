@@ -1,11 +1,12 @@
 import { Component } from '@angular/core';
 import {FormBuilder, FormGroup, Validators, ReactiveFormsModule, FormControl} from '@angular/forms';
 import { CommonModule } from '@angular/common';
+import {RouterLink} from "@angular/router";
 
 @Component({
     selector: 'login',
     standalone: true,
-    imports: [ReactiveFormsModule, CommonModule],
+    imports: [ReactiveFormsModule, CommonModule, RouterLink],
     templateUrl: './login.component.html',
     styleUrls: ['./login.component.scss']
 })
