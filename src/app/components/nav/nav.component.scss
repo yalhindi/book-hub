@@ -1,0 +1,28 @@
+@media screen and (min-width: 992px) {
+  .nav {
+    position: unset;
+    min-height: unset;
+    background-color: unset;
+    transform: unset;
+    width: auto;
+    &__container {
+      padding: 0 20px;
+    }
+    ul {
+      flex-direction: row;
+      gap: 20px;
+      li {
+        a {
+          color: var(--white-grey);
+          transition: all .3s ease-in-out;
+          &:hover {
+            color: var(--orange);
+          }
+        }
+        &:after {
+          display: none;
+        }
+      }
+    }
+  }
+}
