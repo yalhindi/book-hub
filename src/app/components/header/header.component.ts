@@ -1,6 +1,7 @@
 import {Component, HostListener} from '@angular/core';
 import {BurgerComponent} from "../burgernav/burger.component";
 import {NavComponent} from "../nav/nav.component";
+import {NgIf} from "@angular/common";
 
 
 @Component({
@@ -8,7 +9,8 @@ import {NavComponent} from "../nav/nav.component";
     standalone: true,
     imports: [
         BurgerComponent,
-        NavComponent
+        NavComponent,
+        NgIf
 
     ],
   templateUrl: './header.component.html',
