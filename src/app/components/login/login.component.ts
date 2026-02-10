@@ -41,7 +41,7 @@ export class LoginComponent {
             };
 
 
-            console.log('Angular ENVOIE:', JSON.stringify(credentials, null, 2));
+            console.log('Envoie:', JSON.stringify(credentials, null, 2));
 
             this.authService.login(credentials).subscribe({
                 next: (response) => {
@@ -49,13 +49,11 @@ export class LoginComponent {
                     console.log('Role:', response.role);
                     if (response.role === 'admin') {
                         this.router.navigate(['/dashboard']);
-                    } else if (response.role = 'librarian')  {
+                    } else if (response.role === 'librarian')  {
                         this.router.navigate(['/dashboard']);
                     } else {
                         this.router.navigate(['/catalog']);
                     }
-
-
                 },
                 error: (error) => {
                     console.error(' ERROR:', error);
