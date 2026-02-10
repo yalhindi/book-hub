@@ -53,6 +53,19 @@
                           *ngIf="submitted && registerForm.get('password')?.errors?.['minlength']">
                 Mot de passe de 10 caractère min</span>
                 </div>
+
+
+                <div class="checkbox-group">
+                    <input type="checkbox" [formControl]="rgpdAccepted" id="rgpd">
+                    <label for="rgpd">
+                        J'accepte les <a href="/rgpd" target="_blank">conditions RGPD</a> *
+                    </label>
+                    <div *ngIf="submitted && rgpdAccepted.errors?.['rgpdNotAccepted']" class="error">
+                        Accepter RGPD obligatoire
+                    </div>
+                </div>
+
+
                 <button class="btn btn-primary" type="submit">Inscription</button>
             </form>
         </div>
