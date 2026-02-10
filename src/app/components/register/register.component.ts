@@ -1,14 +1,14 @@
 import { Component, inject } from '@angular/core';
 import { FormGroup, Validators, ReactiveFormsModule, FormControl, AbstractControl } from '@angular/forms';
 import { CommonModule, NgIf } from '@angular/common';
-import { RouterLink, Router } from '@angular/router';
+import {  Router } from '@angular/router';
 import { AuthService } from '../../core/services/auth.service';
 import { RegisterDTO } from '../../models/register-dto.model';
 
 @Component({
     selector: 'app-register',
     standalone: true,
-    imports: [ReactiveFormsModule, CommonModule, NgIf, RouterLink],
+    imports: [ReactiveFormsModule, CommonModule, NgIf],
     templateUrl: './register.component.html',
     styleUrls: ['./register.component.scss']
 })
@@ -23,7 +23,7 @@ export class RegisterComponent {
 
     title = 'Inscription';
 
-    // 🔥 RGPD séparé (PAS dans DTO)
+    //  RGPD front
     rgpdAccepted = new FormControl(false, [this.rgpdValidator]);
 
     registerForm = new FormGroup({
@@ -67,9 +67,8 @@ export class RegisterComponent {
 
             this.authService.register(registerData as RegisterDTO).subscribe({
                 next: (response) => {
-                    console.log('Inscrit + Connecté !');
                     this.successMessage = 'Compte créé ! Redirection...';
-                    setTimeout(() => this.router.navigate(['/login']), 1500);
+                    setTimeout(() => this.router.navigate(['/login']), 1000);
                 },
                 error: (error) => {
                     console.error('Enregistrement échoué:', error);
