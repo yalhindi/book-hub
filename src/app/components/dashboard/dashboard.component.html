@@ -1,1 +1,19 @@
-<p>dashboard works!</p>
+<app-header></app-header>
+
+@if ( userRole === 'ADMIN') {
+
+    <p>Espace admin en construction...</p>
+
+} @else if (userRole === 'LIBRARIAN' ) {
+
+    <app-librarian-dashboard></app-librarian-dashboard>
+
+} @else if (userRole === 'READER') {
+
+    <p>Espace lecteur en construction...</p>
+
+} @else {
+
+    <p>Chargement du tableau de bord...</p>
+
+}
