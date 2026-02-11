@@ -55,9 +55,9 @@ export class RegisterComponent {
 
             // Mapping Dto
             const registerData: RegisterDTO = {
-                prenom: this.registerForm.value.firstname!,
                 nom: this.registerForm.value.lastname!,
-                numTelephone: this.registerForm.value.phone || '',
+                prenom: this.registerForm.value.firstname!,
+                numTelephone: this.registerForm.value.phone || null,
                 email: this.registerForm.value.email!,
                 password: this.registerForm.value.password!
             };
