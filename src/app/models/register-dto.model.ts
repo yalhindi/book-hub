@@ -3,5 +3,5 @@ export interface RegisterDTO {
     password: string;
     nom: string;
     prenom: string;
-    numTelephone?: string;
+    numTelephone: string | null;
 }
