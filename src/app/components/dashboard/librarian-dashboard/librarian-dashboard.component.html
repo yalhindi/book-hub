@@ -1,0 +1,264 @@
+<div class="dashboard-wrapper">
+
+    <div class="dashboard-header">
+        <h1>Espace Bibliothécaire</h1>
+        <p>Gérez le catalogue et consultez l'activité de la bibliothèque.</p>
+    </div>
+
+    <div class="dashboard-grid">
+        <div class="card widget-crud">
+            <div class="widget-header">
+                <h2>📚 Gestion du Catalogue</h2>
+            </div>
+
+            <div class="widget-content">
+
+                <div class="action-bar custom-select-group">
+                    <div class="select-container">
+                        <select id="bookSelect" (change)="onLivreSelect($event)" [disabled]="isLoadingLivres || isEditModeLivre">
+                            <option value="">-- Choisir un livre --</option>
+                            @for (livre of livres; track livre.id) {
+                                <option [value]="livre.id" [selected]="selectedLivre?.id === livre.id">{{ livre.titre }}</option>
+                            }
+                        </select>
+                    </div>
+                    <button class="btn btn-primary btn-add" (click)="preparerCreationLivre()" [disabled]="isEditModeLivre">
+                        ➕ Livre
+                    </button>
+                </div>
+
+                @if (errorLivre) { <div class="alert-error">{{ errorLivre }}</div> }
+
+                @if (isEditModeLivre) {
+
+                    <div class="book-details-card edit-mode">
+                        <h3 class="form-title">{{ isCreatingLivre ? '✨ Nouveau livre' : '✏️ Modifier livre' }}</h3>
+
+                        <form [formGroup]="livreForm" (ngSubmit)="sauvegarderLivre()" class="edit-form-grid">
+
+                            <div class="form-group full-width">
+                                <label>Titre *</label>
+                                <input type="text" formControlName="titre">
+                                @if (livreForm.get('titre')?.invalid && livreForm.get('titre')?.touched) {
+                                    <span class="error-field">Le titre est obligatoire.</span>
+                                }
+                            </div>
+
+                            <div class="form-group">
+                                <label>Auteur *</label>
+                                <input type="text" formControlName="auteur">
+                                @if (livreForm.get('auteur')?.invalid && livreForm.get('auteur')?.touched) {
+                                    <span class="error-field">L'auteur est obligatoire.</span>
+                                }
+                            </div>
+
+                            <div class="form-group">
+                                <label>ISBN *</label>
+                                <input type="text" formControlName="isbn">
+                                @if (livreForm.get('isbn')?.invalid && livreForm.get('isbn')?.touched) {
+                                    <span class="error-field">L'ISBN est obligatoire.</span>
+                                }
+                            </div>
+
+                            <div class="form-group">
+                                <label>Exemplaires *</label>
+                                <input type="number" formControlName="exemplairesTotal" min="1">
+                                @if (livreForm.get('exemplairesTotal')?.invalid && livreForm.get('exemplairesTotal')?.touched) {
+                                    <span class="error-field">Veuillez indiquer au moins 1 exemplaire.</span>
+                                }
+                            </div>
+
+                            <div class="form-group">
+                                <label>Catégorie *</label>
+                                <select formControlName="categorieId" style="width: 100%; border-radius: 6px; border: 1px solid var(--beige); padding: 8px 12px; font-family: 'Poppins', sans-serif;">
+                                    <option [ngValue]="null">-- Choisir --</option>
+                                    @for (cat of categories; track cat.id) {
+                                        <option [value]="cat.id">{{ cat.nom }} ({{ cat.code }})</option>
+                                    }
+                                </select>
+                                @if (livreForm.get('categorieId')?.invalid && livreForm.get('categorieId')?.touched) {
+                                    <span class="error-field">La sélection d'une catégorie est obligatoire.</span>
+                                }
+                            </div>
+
+                            <div class="form-group full-width">
+                                <label>URL de couverture</label>
+                                <input type="text" formControlName="urlCouverture">
+                            </div>
+
+                            <div class="form-group full-width">
+                                <label>Description *</label>
+                                <textarea formControlName="description" rows="4"></textarea>
+                                @if (livreForm.get('description')?.invalid && livreForm.get('description')?.touched) {
+                                    <span class="error-field">La description est obligatoire.</span>
+                                }
+                            </div>
+
+                            <div class="action-buttons full-width">
+                                <button type="submit" class="btn btn-primary" [disabled]="livreForm.invalid">💾 Sauvegarder</button>
+                                <button type="button" class="btn btn-secondary" (click)="annulerEditionLivre()">❌ Annuler</button>
+                            </div>
+                        </form>
+                    </div>
+
+                } @else if (selectedLivre) {
+
+                    <div class="book-details-card">
+                        <div class="book-cover"><img [src]="selectedLivre.urlCouverture || 'https://placehold.co/150x220?text=Pas+de+couverture'" alt="Cover"></div>
+                        <div class="book-info">
+                            <h3>{{ selectedLivre.titre }}</h3>
+                            <p class="author">Par <strong>{{ selectedLivre.auteur }}</strong></p>
+                            <div class="info-grid">
+                                <div><span>ISBN:</span> {{ selectedLivre.isbn }}</div>
+                                <div><span>Catégorie:</span> <strong>{{ getCategorieNom(selectedLivre.categorieId) }}</strong></div>
+                                <div><span>Stock:</span> <strong>{{ selectedLivre.exemplairesDispo }} / {{ selectedLivre.exemplairesTotal }}</strong></div>
+                                <div><span>Statut:</span> <span [class]="selectedLivre.actif ? 'badge-active' : 'badge-inactive'">{{ selectedLivre.actif ? 'Au Catalogue' : 'Archivé' }}</span></div>
+                            </div>
+                            <p class="description">{{ selectedLivre.description }}</p>
+                            <div class="action-buttons">
+                                <button class="btn btn-primary" (click)="activerModeEditionLivre()">Modifier</button>
+                                <button class="btn btn-secondary" (click)="archiverLivre()">{{ selectedLivre.actif ? 'Retirer' : 'Remettre' }}</button>
+                                <button class="btn btn-danger" (click)="supprimerLivre()">Supprimer</button>
+                            </div>
+                        </div>
+                    </div>
+
+                } @else {
+                    <p class="placeholder-text">Sélectionnez un livre ou ajoutez-en un nouveau.</p>
+                }
+            </div>
+        </div>
+
+
+        <div class="card widget-crud">
+            <div class="widget-header">
+                <h2>🏷️ Gestion des Catégories</h2>
+            </div>
+
+            <div class="widget-content">
+
+                <div class="action-bar custom-select-group">
+                    <div class="select-container">
+                        <select id="catSelect" (change)="onCatSelect($event)" [disabled]="isLoadingCat || isEditModeCat">
+                            <option value="">-- Choisir une catégorie --</option>
+                            @for (cat of categories; track cat.id) {
+                                <option [value]="cat.id" [selected]="selectedCat?.id === cat.id">{{ cat.nom }}</option>
+                            }
+                        </select>
+                    </div>
+                    <button class="btn btn-primary btn-add" (click)="preparerCreationCat()" [disabled]="isEditModeCat">
+                        ➕ Catégorie
+                    </button>
+                </div>
+
+                @if (errorCat) { <div class="alert-error">{{ errorCat }}</div> }
+
+                @if (isEditModeCat) {
+
+                    <div class="book-details-card edit-mode">
+                        <h3 class="form-title">{{ isCreatingCat ? '✨ Nouvelle Catégorie' : '✏️ Modifier Catégorie' }}</h3>
+
+                        <form [formGroup]="catForm" (ngSubmit)="sauvegarderCat()" class="edit-form-grid">
+
+                            <div class="form-group full-width">
+                                <label>Nom de la catégorie *</label>
+                                <input type="text" formControlName="nom">
+                                @if (catForm.get('nom')?.invalid && catForm.get('nom')?.touched) {
+                                    <span class="error-field">Le nom est obligatoire.</span>
+                                }
+                            </div>
+
+                            <div class="form-group full-width">
+                                <label>Code (ex: SF, ROMAN) *</label>
+                                <input type="text" formControlName="code">
+                                @if (catForm.get('code')?.invalid && catForm.get('code')?.touched) {
+                                    <span class="error-field">Le code est obligatoire.</span>
+                                }
+                            </div>
+
+                            <div class="action-buttons full-width">
+                                <button type="submit" class="btn btn-primary" [disabled]="catForm.invalid">💾 Sauvegarder</button>
+                                <button type="button" class="btn btn-secondary" (click)="annulerEditionCat()">❌ Annuler</button>
+                            </div>
+                        </form>
+                    </div>
+
+                } @else if (selectedCat) {
+
+                    <div class="book-details-card">
+                        <div class="book-info">
+                            <h3>{{ selectedCat.nom }}</h3>
+                            <div class="info-grid" style="margin-top: 15px;">
+                                <div><span>Code:</span> <strong>{{ selectedCat.code }}</strong></div>
+                                <div><span>ID système:</span> {{ selectedCat.id }}</div>
+                            </div>
+                            <div class="action-buttons" style="margin-top: 25px;">
+                                <button class="btn btn-primary" (click)="activerModeEditionCat()">Modifier</button>
+                                <button class="btn btn-danger" (click)="supprimerCat()">Supprimer</button>
+                            </div>
+                        </div>
+                    </div>
+
+                } @else {
+                    <p class="placeholder-text">Sélectionnez une catégorie ou ajoutez-en une nouvelle.</p>
+                }
+            </div>
+        </div>
+
+        <div class="card widget-stats">
+            <div class="widget-header">
+                <h2>📊 Statistiques du jour</h2>
+            </div>
+
+            <div class="widget-content stats-container">
+                <div class="stat-box">
+                    <span class="stat-number">14</span>
+                    <span class="stat-label">Livres empruntés</span>
+                </div>
+                <div class="stat-box">
+                    <span class="stat-number">3</span>
+                    <span class="stat-label">Retards actifs</span>
+                </div>
+                <div class="stat-box">
+                    <span class="stat-number">8</span>
+                    <span class="stat-label">Réservations en attente</span>
+                </div>
+            </div>
+
+            <div class="widget-footer">
+                <button class="btn btn-primary" disabled>Générer un rapport complet</button>
+            </div>
+        </div>
+
+    </div>
+
+</div>
+
+    <!--
+      <div class="card widget-stats">
+            <div class="widget-header">
+                <h2>📊 Statistiques du jour</h2>
+            </div>
+
+            <div class="widget-content stats-container">
+                <div class="stat-box">
+                    <span class="stat-number">14</span>
+                    <span class="stat-label">Livres empruntés</span>
+                </div>
+                <div class="stat-box">
+                    <span class="stat-number">3</span>
+                    <span class="stat-label">Retards actifs</span>
+                </div>
+                <div class="stat-box">
+                    <span class="stat-number">8</span>
+                    <span class="stat-label">Réservations en attente</span>
+                </div>
+            </div>
+
+            <div class="widget-footer">
+                <button class="btn btn-primary" disabled>Générer un rapport complet</button>
+            </div>
+        </div>
+
+    </div>
+    -->
