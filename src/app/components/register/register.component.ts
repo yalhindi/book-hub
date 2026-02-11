@@ -60,7 +60,7 @@ export class RegisterComponent {
                 password: this.registerForm.value.password!,
                 nom: this.registerForm.value.lastname!,
                 prenom: this.registerForm.value.firstname!,
-                numTelephone: this.registerForm.value.phone || ''
+                numTelephone: this.registerForm.value.phone || null
             };
 
             console.log('Envoie :', JSON.stringify(registerData, null, 2));
