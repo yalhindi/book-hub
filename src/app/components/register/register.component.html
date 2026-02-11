@@ -7,7 +7,7 @@
 
                 <div class="form-group">
                     <label>Nom</label>
-                    <input type="text" formControlName="lastname" placeholder="Votre nom">
+                    <input type="text" formControlName="lastname" placeholder="Votre nom" required>
                     <span class=" error-field required-field"
                           *ngIf="submitted && registerForm.get('lastname')?.errors?.['required']">
                 Nom requis</span>
@@ -17,7 +17,7 @@
                 </div>
                 <div class="form-group">
                     <label>Prénom</label>
-                    <input type="text" formControlName="firstname" placeholder="Votre prénom">
+                    <input type="text" formControlName="firstname" placeholder="Votre prénom" required>
                     <span class=" error-field required-field"
                           *ngIf="submitted && registerForm.get('firstname')?.errors?.['required']">
                 Prénom requis</span>
@@ -34,7 +34,7 @@
                 </div>
                 <div class="form-group">
                     <label>Email</label>
-                    <input type="email" formControlName="email" placeholder="Votre email">
+                    <input type="email" formControlName="email" placeholder="Votre email" required>
                     <span class=" error-field required-field"
                           *ngIf="submitted && registerForm.get('email')?.errors?.['required']">
                 Adresse email requise</span>
@@ -45,18 +45,21 @@
 
                 <div class="form-group">
                     <label>Mot de passe</label>
-                    <input type="password" formControlName="password" placeholder="Votre mot de passe">
+                    <input type="password" formControlName="password" placeholder="Votre mot de passe" required>
                     <span class="error-field required-field"
                           *ngIf="submitted && registerForm.get('password')?.errors?.['required']">
                 Mot de passe requis</span>
                     <span class="error-field required-field"
                           *ngIf="submitted && registerForm.get('password')?.errors?.['minlength']">
                 Mot de passe de 10 caractère min</span>
-                </div>
+                    <span class="error-field required-field"
+                          *ngIf="submitted && registerForm.get('password')?.errors?.['pattern']">
+                Le mot de passe doit contenir au moins 8 caractères, une majuscule, une minuscule, un chiffre et un caractère spécial</span>
+                    </div>
 
 
                 <div class="checkbox-group">
-                    <input type="checkbox" [formControl]="rgpdAccepted" id="rgpd">
+                    <input type="checkbox" [formControl]="rgpdAccepted" id="rgpd" required> 
                     <label for="rgpd">
                         J'accepte les <a href="/rgpd" target="_blank">conditions RGPD</a> *
                     </label>

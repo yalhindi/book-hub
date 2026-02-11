@@ -2,7 +2,7 @@ import {Component, Inject, Renderer2} from '@angular/core';
 import {DOCUMENT} from "@angular/common";
 
 @Component({
-  selector: 'burger-component',
+  selector: 'app-burger',
   imports: [],
   templateUrl: './burger.component.html',
   styleUrl: './burger.component.scss'

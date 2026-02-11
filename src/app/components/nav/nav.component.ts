@@ -2,7 +2,7 @@ import { Component } from '@angular/core';
 import {RouterLink} from "@angular/router";
 
 @Component({
-  selector: 'nav-component',
+  selector: 'app-nav',
     imports: [
         RouterLink
     ],

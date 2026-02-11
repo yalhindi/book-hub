@@ -5,7 +5,7 @@ import {NgIf} from "@angular/common";
 
 
 @Component({
-  selector: 'header-component',
+  selector: 'app-header',
     standalone: true,
     imports: [
         BurgerComponent,

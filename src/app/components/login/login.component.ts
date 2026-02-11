@@ -6,7 +6,7 @@ import { AuthService } from '../../core/services/auth.service';
 import { LoginDto } from '../../models/login-dto.model';
 
 @Component({
-    selector: 'login-component',
+    selector: 'app-login',
     standalone: true,
     imports: [ReactiveFormsModule, CommonModule, RouterLink],
     templateUrl: './login.component.html',
