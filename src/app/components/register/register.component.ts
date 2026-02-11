@@ -53,19 +53,18 @@ export class RegisterComponent {
         if (this.registerForm.valid) {
             this.loading = true;
 
-
             // Mapping Dto
-            const registerData = {
-                email: this.registerForm.value.email!,
-                password: this.registerForm.value.password!,
-                nom: this.registerForm.value.lastname!,
+            const registerData: RegisterDTO = {
                 prenom: this.registerForm.value.firstname!,
-                numTelephone: this.registerForm.value.phone || ''
+                nom: this.registerForm.value.lastname!,
+                numTelephone: this.registerForm.value.phone || '',
+                email: this.registerForm.value.email!,
+                password: this.registerForm.value.password!
             };
 
-            console.log('Envoie :', JSON.stringify(registerData, null, 2));
+            console.log('Envoie:', JSON.stringify(registerData, null, 2));
 
-            this.authService.register(registerData as RegisterDTO).subscribe({
+            this.authService.register(registerData).subscribe({
                 next: (response) => {
                     this.successMessage = 'Compte créé ! Redirection...';
                     setTimeout(() => this.router.navigate(['/login']), 1000);
