@@ -31,8 +31,10 @@ export class RegisterComponent {
         lastname: new FormControl('', [Validators.required, Validators.maxLength(100)]),
         phone: new FormControl('', [Validators.pattern(/^0[0-9]((\s[0-9]{2}){4}|[0-9]{8})$/)]),
         email: new FormControl('', [Validators.required, Validators.email, Validators.maxLength(255)]),
-        password: new FormControl('', [Validators.required, Validators.minLength(10)])
-    });
+        password: new FormControl('', [
+            Validators.required,
+            Validators.pattern(/^(?=.*[0-9])(?=.*[a-z])(?=.*[A-Z])(?=.*[@#$%^&+=!.*])(?=\S+$).{8,}$/)
+        ])    });
 
     // Validator RGPD
     private rgpdValidator(control: AbstractControl): { [key: string]: any } | null {
