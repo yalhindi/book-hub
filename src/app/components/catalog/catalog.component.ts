@@ -1,28 +1,22 @@
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { CatalogService } from '../../services/catalog.service';
+import { HeaderComponent } from '../header/header.component';
+import { CatalogService, PageResponse, LivreDto, CategorieDto } from '../../services/catalog.service';
 
 type SortMode = 'RECENT' | 'TITLE_ASC' | 'TITLE_DESC' | 'AUTHOR_ASC' | 'AUTHOR_DESC';
 
-export interface Livre {
+export interface LivreVM {
   id: number;
   title: string;
   author: string;
   isbn: string;
-  category: string;
+  categoryId?: number | null;
+  categoryName?: string | null;
   description?: string;
   coverUrl?: string;
   available: boolean;
   createdAt?: string;
-}
-
-interface PageResponse<T> {
-  content: T[];
-  totalElements: number;
-  totalPages: number;
-  number: number; // page courante (0-based)
-  size: number;
 }
 
 @Component({
@@ -30,12 +24,12 @@ interface PageResponse<T> {
   standalone: true,
   templateUrl: './catalog.component.html',
   styleUrls: ['./catalog.component.scss'],
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, FormsModule, HeaderComponent],
 })
 export class CatalogComponent implements OnInit {
   // UI
   query = '';
-  category: string | 'ALL' = 'ALL';
+  categoryId: number | 'ALL' = 'ALL';
   sort: SortMode = 'RECENT';
 
   loading = false;
@@ -48,47 +42,74 @@ export class CatalogComponent implements OnInit {
   totalPages = 0;
 
   // Data
-  books: Livre[] = [];
-  filteredBooks: Livre[] = [];
-  categories: string[] = [];
+  books: LivreVM[] = [];
+  filteredBooks: LivreVM[] = [];
+  categories: CategorieDto[] = [];
+
+  // ⭐ Avis / Note (UI uniquement)
+  reviewOpen = false;
+  reviewBook: LivreVM | null = null;
+  reviewRating = 0;
+  reviewComment = '';
+  readonly stars = [1, 2, 3, 4, 5];
 
   constructor(private catalogService: CatalogService) {}
 
   ngOnInit(): void {
+    // ✅ on charge categories + première page livres
+    this.loadCategories();
     this.loadPage(0);
   }
 
-  // ✅ utilisé dans le HTML (fallback couverture)
+  // --- UI helpers ---
   getCoverFallback(title?: string): string {
     const t = (title ?? '').trim();
     return t ? t.charAt(0).toUpperCase() : '📘';
   }
 
-  // ✅ Appel API uniquement via le service
+  trackById(_: number, item: LivreVM): number {
+    return item.id;
+  }
+
+  trackByCategory(_: number, c: CategorieDto): number {
+    return c.id;
+  }
+
+  // --- API ---
+  loadCategories(): void {
+    this.catalogService.getCategories().subscribe({
+      next: (cats) => {
+        this.categories = (cats ?? []).slice().sort((a, b) => a.nom.localeCompare(b.nom));
+      },
+      error: (err) => {
+        console.error('Categories load error:', err);
+      },
+    });
+  }
+
   loadPage(page: number): void {
     this.page = Math.max(0, page);
     this.loading = true;
     this.error = null;
 
-    const motCle = this.query.trim();
+    const q = this.query.trim();
 
-    const request$ = motCle
-        ? this.catalogService.searchLivres(motCle, this.page, this.size)
-        : this.catalogService.getLivres(this.page, this.size);
+    const request$ =
+        this.categoryId !== 'ALL'
+            ? this.catalogService.getBooksByCategory(this.categoryId, this.page, this.size)
+            : q
+                ? this.catalogService.searchBooks(q, this.page, this.size)
+                : this.catalogService.getBooks(this.page, this.size);
 
     request$.subscribe({
       next: (res) => {
-        const pageRes = this.normalizePageResponse<Livre>(res);
+        const pageRes = this.normalizePageResponse<LivreDto>(res);
 
-        this.books = pageRes.content ?? [];
+        this.books = (pageRes.content ?? []).map((b) => this.toLivreVM(b));
         this.totalElements = pageRes.totalElements ?? this.books.length;
         this.totalPages = pageRes.totalPages ?? 1;
         this.page = pageRes.number ?? this.page;
         this.size = pageRes.size ?? this.size;
-
-        this.categories = Array.from(
-            new Set(this.books.map((b) => (b.category || '').trim()).filter(Boolean))
-        ).sort((a, b) => a.localeCompare(b));
 
         this.applyFiltersOnlyClientSide();
         this.loading = false;
@@ -98,31 +119,19 @@ export class CatalogComponent implements OnInit {
         this.error =
             err?.error?.message ||
             err?.message ||
-            'Impossible de charger le catalogue (backend/CORS).';
+            'Impossible de charger le catalogue (backend / auth / CORS).';
         console.error('Catalog load error:', err);
       },
     });
   }
 
-  // ✅ recherche côté serveur (/search) => on revient page 0
+  // --- actions ---
   onSearchInput(): void {
     this.loadPage(0);
   }
 
-  // ✅ filtres locaux (catégorie + tri)
-  applyFiltersOnlyClientSide(): void {
-    let data = [...this.books];
-
-    if (this.category !== 'ALL') {
-      data = data.filter((b) => (b.category || '') === this.category);
-    }
-
-    data.sort((a, b) => this.compare(a, b, this.sort));
-    this.filteredBooks = data;
-  }
-
   onCategoryChange(): void {
-    this.applyFiltersOnlyClientSide();
+    this.loadPage(0);
   }
 
   onSortChange(): void {
@@ -131,7 +140,7 @@ export class CatalogComponent implements OnInit {
 
   reset(): void {
     this.query = '';
-    this.category = 'ALL';
+    this.categoryId = 'ALL';
     this.sort = 'RECENT';
     this.loadPage(0);
   }
@@ -144,16 +153,48 @@ export class CatalogComponent implements OnInit {
     if (this.page + 1 < this.totalPages) this.loadPage(this.page + 1);
   }
 
-  trackById(_: number, item: Livre): number {
-    return item.id;
-  }
-
-  // Stub réservation (pas d'API ici, tu brancheras plus tard)
-  onReserve(book: Livre): void {
+  onReserve(book: LivreVM): void {
     console.log('Réserver:', book);
   }
 
-  private compare(a: Livre, b: Livre, mode: SortMode): number {
+  // --- ⭐ Avis / Note ---
+  openReview(book: LivreVM): void {
+    this.reviewBook = book;
+    this.reviewRating = 0;
+    this.reviewComment = '';
+    this.reviewOpen = true;
+  }
+
+  closeReview(): void {
+    this.reviewOpen = false;
+    this.reviewBook = null;
+  }
+
+  setRating(value: number): void {
+    this.reviewRating = value;
+  }
+
+  submitReview(): void {
+    if (!this.reviewBook) return;
+
+    // TODO: brancher endpoint backend (POST /api/reviews) quand tu l'as
+    console.log('Avis envoyé:', {
+      bookId: this.reviewBook.id,
+      rating: this.reviewRating,
+      comment: this.reviewComment,
+    });
+
+    this.closeReview();
+  }
+
+  // --- local filters / sort ---
+  applyFiltersOnlyClientSide(): void {
+    let data = [...this.books];
+    data.sort((a, b) => this.compare(a, b, this.sort));
+    this.filteredBooks = data;
+  }
+
+  private compare(a: LivreVM, b: LivreVM, mode: SortMode): number {
     switch (mode) {
       case 'TITLE_ASC':
         return (a.title || '').localeCompare(b.title || '');
@@ -182,13 +223,27 @@ export class CatalogComponent implements OnInit {
         size: this.size,
       };
     }
-
     return {
       content: res?.content ?? [],
       totalElements: res?.totalElements ?? 0,
       totalPages: res?.totalPages ?? 0,
       number: res?.number ?? this.page,
       size: res?.size ?? this.size,
+    };
+  }
+
+  private toLivreVM(dto: LivreDto): LivreVM {
+    const catObj = typeof dto.categorie === 'object' && dto.categorie !== null ? dto.categorie : null;
+
+    return {
+      id: dto.id,
+      title: dto.titre,
+      author: dto.auteur,
+      isbn: dto.isbn,
+      categoryId: catObj?.id ?? null,
+      categoryName: catObj?.nom ?? (typeof dto.categorie === 'string' ? dto.categorie : null),
+      coverUrl: dto.imageUrl,
+      available: dto.disponible ?? true,
     };
   }
 }

@@ -1,8 +1,11 @@
+<app-header></app-header>
+
 <section class="catalog">
-    <header class="catalog__header">
+    <div class="catalog__header">
         <div class="catalog__title">
             <h1>Catalogue</h1>
         </div>
+
         <div class="catalog__toolbar">
             <label class="search">
                 <span class="search__icon">🔎</span>
@@ -15,9 +18,13 @@
                 />
             </label>
 
-            <select class="select" [(ngModel)]="category" (change)="onCategoryChange()">
-                <option value="ALL">Toutes les catégories</option>
-                <option *ngFor="let c of categories" [value]="c">{{ c }}</option>
+            <!-- ✅ Catégories depuis backend -->
+            <select class="select" [(ngModel)]="categoryId" (change)="onCategoryChange()">
+                <option [ngValue]="'ALL'">Toutes les catégories</option>
+
+                <option *ngFor="let c of categories; trackBy: trackByCategory" [ngValue]="c.id">
+                    {{ c.nom }}
+                </option>
             </select>
 
             <select class="select" [(ngModel)]="sort" (change)="onSortChange()">
@@ -32,7 +39,7 @@
                 Rafraîchir
             </button>
         </div>
-    </header>
+    </div>
 
     <!-- Chargement -->
     <div class="state" *ngIf="loading">Chargement…</div>
@@ -64,15 +71,23 @@
             <div class="card__body">
                 <div class="card__top">
                     <h3 class="card__title">{{ b.title }}</h3>
-                    <span class="badge" [class.ok]="b.available" [class.ko]="!b.available">
-            {{ b.available ? 'Disponible' : 'Indisponible' }}
-          </span>
+
+                    <div class="card__actions">
+                        <!-- ⭐ bouton avis -->
+                        <button class="icon-btn" type="button" (click)="openReview(b)" title="Donner un avis">
+                            ⭐
+                        </button>
+
+                        <span class="badge" [class.ok]="b.available" [class.ko]="!b.available">
+              {{ b.available ? 'Disponible' : 'Indisponible' }}
+            </span>
+                    </div>
                 </div>
 
                 <p class="card__author">{{ b.author }}</p>
 
                 <div class="chips">
-                    <span class="chip">{{ b.category || '—' }}</span>
+                    <span class="chip">{{ b.categoryName || '—' }}</span>
                     <span class="chip chip--muted">ISBN: {{ b.isbn || '—' }}</span>
                 </div>
 
@@ -83,12 +98,7 @@
                         Ajouté le {{ b.createdAt | date : 'dd/MM/yyyy' }}
                     </small>
 
-                    <button
-                            class="btn primary"
-                            type="button"
-                            [disabled]="!b.available"
-                            (click)="onReserve(b)"
-                    >
+                    <button class="btn primary" type="button" [disabled]="!b.available" (click)="onReserve(b)">
                         Réserver
                     </button>
                 </div>
@@ -114,13 +124,49 @@
 
         <span class="muted">Page {{ page + 1 }} / {{ totalPages }}</span>
 
-        <button
-                class="btn"
-                type="button"
-                (click)="nextPage()"
-                [disabled]="page + 1 >= totalPages"
-        >
+        <button class="btn" type="button" (click)="nextPage()" [disabled]="page + 1 >= totalPages">
             Suivant →
         </button>
     </footer>
+
+    <!-- ✅ MODALE AVIS -->
+    <div class="modal-backdrop" *ngIf="reviewOpen" (click)="closeReview()">
+        <div class="modal" (click)="$event.stopPropagation()">
+            <div class="modal__header">
+                <h3 class="modal__title">Avis sur “{{ reviewBook?.title }}”</h3>
+                <button class="icon-btn" type="button" (click)="closeReview()">✖</button>
+            </div>
+
+            <div class="rating">
+                <button
+                        class="star"
+                        type="button"
+                        *ngFor="let s of stars"
+                        [class.filled]="s <= reviewRating"
+                        (click)="setRating(s)"
+                        [attr.aria-label]="'Note ' + s"
+                >
+                    ★
+                </button>
+                <span class="rating__value muted">{{ reviewRating }}/5</span>
+            </div>
+
+            <label class="field">
+                <span class="field__label">Commentaire</span>
+                <textarea
+                        class="field__textarea"
+                        rows="4"
+                        [(ngModel)]="reviewComment"
+                        placeholder="Écris ton avis…"
+                ></textarea>
+            </label>
+
+            <div class="modal__actions">
+                <button class="btn" type="button" (click)="closeReview()">Annuler</button>
+                <button class="btn primary" type="button" (click)="submitReview()" [disabled]="reviewRating === 0">
+                    Envoyer
+                </button>
+            </div>
+        </div>
+    </div>
 </section>

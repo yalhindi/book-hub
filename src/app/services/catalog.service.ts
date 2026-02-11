@@ -2,12 +2,18 @@ import { Injectable } from '@angular/core';
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { Observable } from 'rxjs';
 
+export interface CategorieDto {
+  id: number;
+  nom: string;
+  code: string;
+}
+
 export interface LivreDto {
   id: number;
   titre: string;
   auteur: string;
   isbn: string;
-  categorie?: { id: number; nom: string } | string;
+  categorie?: { id: number; nom: string; code?: string } | string;
   imageUrl?: string;
   disponible?: boolean;
 }
@@ -22,43 +28,31 @@ export interface PageResponse<T> {
 
 @Injectable({ providedIn: 'root' })
 export class CatalogService {
-  private readonly baseUrl = 'http://localhost:8080/api/books';
+  private readonly booksUrl = 'http://localhost:8080/api/books';
+  private readonly categoriesUrl = 'http://localhost:8080/api/categories';
 
   constructor(private http: HttpClient) {}
 
-  getLivres(page = 0, size = 10, sort?: string): Observable<PageResponse<LivreDto>> {
-    let params = new HttpParams()
-        .set('page', String(page))
-        .set('size', String(size));
-
-    if (sort?.trim()) {
-      // Exemple Spring: sort=titre,asc
-      params = params.set('sort', sort.trim());
-    }
-
-    return this.http.get<PageResponse<LivreDto>>(this.baseUrl, { params });
+  // --- Books ---
+  getBooks(page = 0, size = 10): Observable<PageResponse<LivreDto>> {
+    const params = new HttpParams().set('page', String(page)).set('size', String(size));
+    return this.http.get<PageResponse<LivreDto>>(this.booksUrl, { params });
   }
 
-  searchLivres(motCle: string, page = 0, size = 10, sort?: string): Observable<PageResponse<LivreDto>> {
-    let params = new HttpParams()
-        .set('page', String(page))
-        .set('size', String(size));
-
+  searchBooks(motCle: string, page = 0, size = 10): Observable<PageResponse<LivreDto>> {
+    let params = new HttpParams().set('page', String(page)).set('size', String(size));
     const q = motCle?.trim();
     if (q) params = params.set('motCle', q);
-
-    if (sort?.trim()) params = params.set('sort', sort.trim());
-
-    return this.http.get<PageResponse<LivreDto>>(`${this.baseUrl}/search`, { params });
+    return this.http.get<PageResponse<LivreDto>>(`${this.booksUrl}/search`, { params });
   }
 
-  getByCategorie(categorieId: number, page = 0, size = 10, sort?: string): Observable<PageResponse<LivreDto>> {
-    let params = new HttpParams()
-        .set('page', String(page))
-        .set('size', String(size));
+  getBooksByCategory(categoryId: number, page = 0, size = 10): Observable<PageResponse<LivreDto>> {
+    let params = new HttpParams().set('page', String(page)).set('size', String(size));
+    return this.http.get<PageResponse<LivreDto>>(`${this.booksUrl}/categories/${categoryId}`, { params });
+  }
 
-    if (sort?.trim()) params = params.set('sort', sort.trim());
-
-    return this.http.get<PageResponse<LivreDto>>(`${this.baseUrl}/categories/${categorieId}`, { params });
+  // --- Categories ---
+  getCategories(): Observable<CategorieDto[]> {
+    return this.http.get<CategorieDto[]>(this.categoriesUrl);
   }
 }
