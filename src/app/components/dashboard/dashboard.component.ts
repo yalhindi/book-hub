@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import {Component, inject, OnInit} from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { AuthService } from '../../core/services/auth.service';
 import { LibrarianDashboardComponent } from './librarian-dashboard/librarian-dashboard.component';
@@ -24,5 +24,10 @@ export class DashboardComponent implements OnInit {
                 this.userRole = user.role;
             }
         });
+    }
+
+    logoutButton(): void {
+        this.authService.logout();
+         console.log('logout')
     }
 }

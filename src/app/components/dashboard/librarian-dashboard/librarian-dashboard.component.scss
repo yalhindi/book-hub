@@ -1,6 +1,6 @@
 .dashboard-wrapper {
   // Compense la hauteur du header (80px sur mobile, 100px sur desktop)
-  padding: 100px 20px 40px;
+  padding: 20px 0 40px;
   max-width: 1400px;
   margin: 0 auto;
 
@@ -87,7 +87,7 @@
 // Sur grand écran : on passe à 2 colonnes
 @media screen and (min-width: 992px) {
   .dashboard-wrapper {
-    padding-top: 130px; // Laisse respirer sous le header de 100px
+
 
     .dashboard-grid {
       grid-template-columns: 3fr 2fr; // Le catalogue (3) prend plus de place que les stats (2)
