@@ -37,7 +37,7 @@ export class CatalogService {
   getBooks(page = 0, size = 10): Observable<PageResponse<LivreDto>> {
     const params = new HttpParams().set('page', String(page)).set('size', String(size));
     // on va chercher tous les livres actifs
-    return this.http.get<PageResponse<LivreDto>>(`${this.baseUrl}/active`, { params });
+    return this.http.get<PageResponse<LivreDto>>(`${this.booksUrl}/active`, { params });
   }
 
   searchBooks(motCle: string, page = 0, size = 10): Observable<PageResponse<LivreDto>> {
