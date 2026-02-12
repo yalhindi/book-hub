@@ -1,19 +1,24 @@
 <app-header></app-header>
 
-@if ( userRole === 'ADMIN') {
+<div class="dashboard">
+    <div class="container">
+        <button class="btn btn-primary" (click)="logoutButton()">Déconnexion</button>
+    </div>
+    @if ( userRole === 'ADMIN') {
 
-    <p>Espace admin en construction...</p>
+        <p>Espace admin en construction...</p>
 
-} @else if (userRole === 'LIBRARIAN' ) {
+    } @else if (userRole === 'LIBRARIAN' ) {
 
-    <app-librarian-dashboard></app-librarian-dashboard>
+        <app-librarian-dashboard></app-librarian-dashboard>
 
-} @else if (userRole === 'READER') {
+    } @else if (userRole === 'READER') {
 
-    <p>Espace lecteur en construction...</p>
+        <p>Espace lecteur en construction...</p>
 
-} @else {
+    } @else {
 
-    <p>Chargement du tableau de bord...</p>
+        <p>Chargement du tableau de bord...</p>
 
-}
+    }
+</div>
