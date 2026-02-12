@@ -36,7 +36,8 @@ export class CatalogService {
       params = params.set('sort', sort.trim());
     }
 
-    return this.http.get<PageResponse<LivreDto>>(this.baseUrl, { params });
+    // on va chercher tous les livres actifs
+    return this.http.get<PageResponse<LivreDto>>(`${this.baseUrl}/active`, { params });
   }
 
   searchLivres(motCle: string, page = 0, size = 10, sort?: string): Observable<PageResponse<LivreDto>> {
