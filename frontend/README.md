@@ -12,6 +12,9 @@
 * **Architecture:** Standalone Components, Signals, Reactive Forms
 * **Tools:** Angular CLI, RxJS
 
+## Configuration
+The application uses a proxy.conf.json file to redirect API calls to the backend server (default: http://localhost:8080) during development.
+
 ## Getting Started
 
 ### Development Server
@@ -42,9 +45,6 @@ To execute unit tests via Karma:
 ```bash
 ng test
 ```
-
-### Configuration
-The application uses a proxy.conf.json file to redirect API calls to the backend server (default: http://localhost:8080) during development.
 
 
 
