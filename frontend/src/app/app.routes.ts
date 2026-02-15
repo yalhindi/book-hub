@@ -13,10 +13,13 @@ export const routes: Routes = [
     {
         path: 'login',
         component: LoginComponent,
-        canActivate: [authGuard]
     },
-    { path: 'register', component: RegisterComponent },
-    { path: 'notFound', component: NotFoundComponent },
+    {
+        path: 'register',
+        component: RegisterComponent },
+    {
+        path: 'notFound',
+        component: NotFoundComponent },
     {
         path: 'dashboard',
         component: DashboardComponent,
