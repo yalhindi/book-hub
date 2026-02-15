@@ -1,19 +1,62 @@
-BookHub – Backend Backend de l’application BookHub, une bibliothèque communautaire. API REST sécurisée permettant la gestion des utilisateurs, rôles, livres, réservations et emprunts.
+*"Documentation specific to the Java API. For the global project overview, see the root README."*
 
-Stack technique Java 21 Spring Boot 3 Spring Web Spring Data JPA Spring Security JWT (JSON Web Token) Lombok Validation Bean Gradle SQL Server (prod) H2 (tests)
+# BookHub – Backend
 
-Architecture Architecture en couches : Controller Service Repository Entity DTO Security
+Backend for the **BookHub** application, a community library system.
+This is a secure **REST API** that handles the management of users, roles, books, reservations, and borrowing records.
 
-Configuration Les variables sensibles sont définies dans un fichier .env
+## Technical Stack
 
-Lancer le projet
+* **Java 21**
+* **Spring Boot 3** (Web, Data JPA, Security)
+* **Security:** JWT (JSON Web Token) & Spring Security
+* **Tools:** Lombok, Bean Validation, Gradle
+* **Database:**
+    * SQL Server (Production)
+    * H2 (Tests)
 
-Démarrage en développement : ./gradlew bootRun
+## Architecture
 
-API disponible sur : http://localhost:8080
+The application follows a **Layered Architecture**:
+* Controller
+* Service
+* Repository
+* Entity
+* DTO
+* Security
 
-Build : ./gradlew clean build
+## Configuration
 
-Tests :
+Sensitive variables (database credentials, JWT secrets) are defined in a local **`.env`** file.
 
+## Getting Started
+
+### Development Startup
+To run the application in development mode:
+```bash
+./gradlew bootRun
+```
+The API will be available at: http://localhost:8080
+
+## Build
+To build the project:
+```bash
+./gradlew clean build
+```
+
+## Tests
+To run the unit and integration tests:
+```bash
 ./gradlew test
+```
+
+
+
+
+
+
+
+
+
+
+
