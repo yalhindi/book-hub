@@ -43,7 +43,7 @@ Follow these instructions to run the full stack locally.
 
 ### 1. Clone the Repository
 ```bash
-git clone [https://github.com/yalhindi/book-hub.git](https://github.com/yalhindi/book-hub.git)
+git clone https://github.com/yalhindi/book-hub.git
 cd book-hub
 ```
 
