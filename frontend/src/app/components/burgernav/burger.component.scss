@@ -1,0 +1,61 @@
+.burger {
+  width: 30px;
+  height: 23px;
+  position: relative;
+  appearance: none;
+  border: none;
+  outline: none;
+  background-color: transparent;
+
+  &__container {
+
+  }
+
+  &__line {
+    display: block;
+    width: 30px;
+    height: 3px;
+    border-radius: 2px;
+    background-color: var(--orange);
+    position: absolute;
+
+    &-top {
+      top: 0;
+    }
+
+    &-middle {
+   top: 10px;
+    }
+
+    &-bottom {
+      bottom: 0;
+    }
+  }
+  &.open {
+    .burger {
+      &__line {
+        transition: all 0.3s ease;
+        transform: rotate(0) translate(0);
+
+        &-top {
+          transform: rotate(45deg) translate(9px, 6px);
+          transition: all 0.3s ease;
+        }
+        &-middle {
+          opacity: 0;
+          transition: all 0.3s ease;
+        }
+        &-bottom {
+          transform: rotate(-45deg) translate(8px, -5px);
+          transition: all 0.3s ease;
+        }
+      }
+    }
+  }
+}
+
+@media screen and (min-width: 992px) {
+  .burger {
+    display: none;
+  }
+}

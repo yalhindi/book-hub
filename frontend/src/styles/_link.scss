@@ -2,10 +2,12 @@ a, button {
   text-decoration: none;
   outline: none;
   cursor: pointer;
+
   &.link {
     text-decoration: none;
     font-size: 14px;
     font-weight: 300;
+
     &-orange {
       color: var(--orange);
     }
@@ -18,15 +20,50 @@ a, button {
 
     &-primary {
       background-color: var(--orange);
-      border: solid 1px var(--orange);
-      color: var(--white);
+      border: solid 2px var(--orange);
+      color: var(--white)!important;
       font-weight: normal;
       font-size: 16px;
-      box-shadow:
-              0 2px 4px rgba(229, 160, 0, 0.3),
-              0 1px 2px rgba(0, 0, 0, 0.1);
+      box-shadow: 0 2px 4px rgba(229, 160, 0, 0.3),
+      0 1px 2px rgba(0, 0, 0, 0.1);
+    }
+
+    &:disabled {
+      background-color: var(--white-grey);
+      border-color: var(--white-grey);
+      color: var(--white); // ou un gris plus foncé si tu préfères
+      box-shadow: none;
+      cursor: not-allowed; // Change le curseur de la souris en "interdit"
+      opacity: 0.7;
+    }
+
+    &-red {
+      background-color: var(--red);
+      border: solid 2px var(--red);
+      color: var(--white)!important;
+      font-weight: normal;
+      font-size: 16px;
+      box-shadow: 0 2px 4px rgba(229, 160, 0, 0.3),
+      0 1px 2px rgba(0, 0, 0, 0.1);
     }
   }
+}
 
-
+@media screen and (min-width: 992px) {
+  a {
+    &.btn {
+      &-primary {
+        &:hover, &:focus {
+          background-color: var(--white)!important;
+          color: var(--orange)!important;
+        }
+      }
+      &-red {
+        &:hover, &:focus {
+          background-color: var(--white)!important;
+          color: var(--red)!important;
+        }
+      }
+    }
+  }
 }

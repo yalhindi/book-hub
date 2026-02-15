@@ -1,0 +1,18 @@
+p {
+  text-align: center;
+  margin-top: 100px;
+}
+.dashboard {
+  padding: 20px;
+  .btn-primary {
+    margin: 0 0 0 auto;
+  }
+}
+
+
+
+@media screen and (min-width: 992px) {
+  .dashboard {
+    padding: 120px 20px 20px;
+  }
+}

@@ -1,28 +1,68 @@
 .form {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  padding: 0 20px;
+  max-width: 375px;
+  margin: 0 auto;
+
+  &-template {
+    font-family: 'Poppins', sans-serif;
+    height: 100vh;
+    max-width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 0 20px;
+    margin: 0 auto;
+
+    .title {
+      color: var(--white-grey);
+      font-family: 'Poppins', sans-serif;
+      font-size: 16px;
+      text-align: center;
+    }
+
+    &__container {
+      padding: 0 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      width: 100%;
+      .card {
+        width: 500px;
+        max-width: calc(100% - 40px);
+      }
+
+    }
+
+    img {
+      width: 170px;
+      height: auto;
+      margin-bottom: 20px;
+    }
+  }
+
   &-group {
     display: flex;
     flex-direction: column;
     margin: 10px auto 20px;
     position: relative;
     width: 100%;
+
     label {
       margin-bottom: 10px;
       font-weight: 400;
     }
+
     input {
-      box-shadow:
-              0 4px 6px -1px rgba(0, 0, 0, 0.1),
-              0 2px 4px -1px rgba(0, 0, 0, 0.06);
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1),
+      0 2px 4px -1px rgba(0, 0, 0, 0.06);
       border: solid 1px var(--beige);
       border-radius: 10px;
       appearance: none;
       min-height: 20px;
       padding: 10px;
     }
+
     .error-field {
       position: absolute;
       bottom: -15px;
@@ -33,4 +73,10 @@
       color: var(--red);
     }
   }
+
+  .btn-primary {
+    margin: 20px auto;
+    width: 100%;
+  }
+
 }
