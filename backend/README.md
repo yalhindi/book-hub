@@ -1,4 +1,4 @@
-*"Documentation specific to the Java API. For the global project overview, see the root README."*
+> *"Documentation specific to the Java API. For the global project overview, see the root README."*
 
 # BookHub – Backend
 
@@ -38,17 +38,18 @@ To run the application in development mode:
 ```
 The API will be available at: http://localhost:8080
 
-## Build
+### Build
 To build the project:
 ```bash
 ./gradlew clean build
 ```
 
-## Tests
+### Tests
 To run the unit and integration tests:
 ```bash
 ./gradlew test
 ```
+
 
 
 
