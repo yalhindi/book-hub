@@ -2,7 +2,7 @@ import {Component, inject, OnInit} from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { AuthService } from '../../core/services/auth.service';
 import { LibrarianDashboardComponent } from './librarian-dashboard/librarian-dashboard.component';
-import {HeaderComponent} from "../header/header.component";
+import {HeaderComponent} from "../../shared/components/header/header.component";
 // import { ReaderDashboardComponent } from '../reader-dashboard/reader-dashboard.component'; // Pour plus tard !
 
 @Component({

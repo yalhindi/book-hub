@@ -2,8 +2,8 @@ import { Component, inject } from '@angular/core';
 import { FormGroup, Validators, ReactiveFormsModule, FormControl, AbstractControl } from '@angular/forms';
 import { CommonModule, NgIf } from '@angular/common';
 import {  Router } from '@angular/router';
-import { AuthService } from '../../core/services/auth.service';
-import { RegisterDTO } from '../../models/register-dto.model';
+import { AuthService } from '../../../../core/services/auth.service';
+import { RegisterDTO } from '../../../../models/register-dto.model';
 
 @Component({
     selector: 'app-register',

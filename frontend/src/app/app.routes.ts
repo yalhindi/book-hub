@@ -1,11 +1,11 @@
 import { Routes } from '@angular/router';
-import { LoginComponent } from './components/login/login.component';
-import { RegisterComponent } from './components/register/register.component';
-import { DashboardComponent } from './components/dashboard/dashboard.component';
-import { CatalogComponent } from './components/catalog/catalog.component';
+import { LoginComponent } from './features/auth/pages/login/login.component';
+import { RegisterComponent } from './features/auth/pages/register/register.component';
+import { DashboardComponent } from './features/dashboard/dashboard.component';
+import { CatalogComponent } from './features/books/pages/catalog/catalog.component';
 import { authGuard } from './core/guards/auth.guard';
-import {LoansComponent} from "./components/loans/loans.component";
-import {NotFoundComponent} from "./components/not-found/not-found.component";
+import {LoansComponent} from "./features/loans/pages/my-loans/loans.component";
+import {NotFoundComponent} from "./shared/components/not-found/not-found.component";
 
 export const routes: Routes = [
 
@@ -31,7 +31,7 @@ export const routes: Routes = [
         canActivate: [authGuard]
     },
     {
-        path: 'loans',
+        path: 'my-loans',
         component: LoansComponent,
         canActivate: [authGuard]
     }
