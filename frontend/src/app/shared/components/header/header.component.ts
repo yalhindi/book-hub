@@ -20,7 +20,7 @@ export class HeaderComponent {
     isDesktop = window.innerWidth > 992;
 
     @HostListener('window:resize', ['$event'])
-    onResize(event: any) {
+    onResize( ) {
         this.isDesktop = window.innerWidth > 992;
     }
 

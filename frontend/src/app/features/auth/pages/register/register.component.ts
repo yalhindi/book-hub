@@ -67,7 +67,7 @@ export class RegisterComponent {
             console.log('Envoie:', JSON.stringify(registerData, null, 2));
 
             this.authService.register(registerData).subscribe({
-                next: (response) => {
+                next: () => {
                     this.successMessage = 'Compte créé ! Redirection...';
                     setTimeout(() => this.router.navigate(['/login']), 1000);
                 },
