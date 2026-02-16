@@ -1,6 +1,6 @@
 package fr.bookHub.security;
 
-import fr.bookHub.auth.JwtAuthFilter;
+import fr.bookHub.auth.jwt.JwtAuthFilter;
 import fr.bookHub.dal.UtilisateurRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.context.annotation.Bean;

@@ -1,6 +1,6 @@
 package fr.bookHub.controller;
 
-import fr.bookHub.auth.JwtService;
+import fr.bookHub.auth.jwt.JwtService;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RestController;
 

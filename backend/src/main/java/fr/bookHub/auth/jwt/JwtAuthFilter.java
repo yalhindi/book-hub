@@ -1,4 +1,4 @@
-package fr.bookHub.auth;
+package fr.bookHub.auth.jwt;
 
 import io.jsonwebtoken.Claims;
 import jakarta.servlet.FilterChain;
