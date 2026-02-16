@@ -1,39 +1,31 @@
 <div class="nav">
     <div class="nav__container">
         <ul>
-            <li *ngIf="authService.hasRole(['LIBRARIAN', 'ADMIN'])">
-                <a class="btn btn-red" routerLink="/return" routerLinkActive="active">
-                    Retour
-                </a>
-            </li>
             <li>
-                <a routerLink="/catalog" routerLinkActive="active">
-                    Calatogue
-                </a>
-            </li>
-            <li>
-                <a routerLink="/loans" routerLinkActive="active">
-                    Mes emprunts
-                </a>
+                <a routerLink="/catalog" routerLinkActive="active">Catalogue</a>
             </li>
 
             <li>
-                <a routerLink="/reservations" routerLinkActive="active">
-                    Mes réservations
-                </a>
+                <a routerLink="/loans" routerLinkActive="active">Mes emprunts</a>
+            </li>
+
+            <li>
+                <a routerLink="/reservations" routerLinkActive="active">Mes réservations</a>
             </li>
 
             <li>
                 <a routerLink="/dashboard" routerLinkActive="active">
-                    <span *ngIf="authService.hasRole(['READER'])">
-  Mon compte
-                    </span>
-
-                    <span *ngIf="authService.hasRole(['LIBRARIAN', 'ADMIN'])">
-  Dashbord
-                    </span>
-
+                    @if (authService.hasRole(['READER'])) {
+                        <span>Mon compte</span>
+                    }
+                    @if (authService.hasRole(['LIBRARIAN', 'ADMIN'])) {
+                        <span>Dashboard</span>
+                    }
                 </a>
+            </li>
+
+            <li>
+                <a (click)="logout()" style="cursor: pointer;">Déconnexion</a>
             </li>
         </ul>
     </div>
