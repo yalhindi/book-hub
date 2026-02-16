@@ -1,7 +1,8 @@
 package fr.bookHub.bll;
 
 
-import fr.bookHub.dal.CategorieRepository;
+import fr.bookHub.categorie.CategorieServiceImpl;
+import fr.bookHub.categorie.CategorieRepository;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;

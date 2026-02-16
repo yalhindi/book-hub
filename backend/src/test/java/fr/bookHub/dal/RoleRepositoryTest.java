@@ -1,8 +1,9 @@
 package fr.bookHub.dal;
 
-import fr.bookHub.bo.Role;
-import fr.bookHub.bo.Utilisateur;
-import fr.bookHub.bo.enums.NomRole;
+import fr.bookHub.role.Role;
+import fr.bookHub.role.RoleRepository;
+import fr.bookHub.utilisateur.Utilisateur;
+import fr.bookHub.role.NomRole;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.orm.jpa.DataJpaTest;

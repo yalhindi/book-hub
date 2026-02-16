@@ -1,6 +1,7 @@
 package fr.bookHub.dal;
 
-import fr.bookHub.bo.Categorie;
+import fr.bookHub.categorie.Categorie;
+import fr.bookHub.categorie.CategorieRepository;
 import jakarta.persistence.EntityManager;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;

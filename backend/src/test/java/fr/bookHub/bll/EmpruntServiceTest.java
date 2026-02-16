@@ -1,13 +1,15 @@
 package fr.bookHub.bll;
 
-import fr.bookHub.bo.Emprunt;
-import fr.bookHub.bo.Livre;
-import fr.bookHub.bo.Reservation;
-import fr.bookHub.bo.Utilisateur;
-import fr.bookHub.bo.enums.StatutEmprunt;
-import fr.bookHub.dal.EmpruntRepository;
-import fr.bookHub.dal.LivreRepository;
-import fr.bookHub.dal.UtilisateurRepository;
+import fr.bookHub.emprunt.Emprunt;
+import fr.bookHub.emprunt.EmpruntServiceImpl;
+import fr.bookHub.livre.Livre;
+import fr.bookHub.reservation.Reservation;
+import fr.bookHub.reservation.ReservationService;
+import fr.bookHub.utilisateur.Utilisateur;
+import fr.bookHub.emprunt.StatutEmprunt;
+import fr.bookHub.emprunt.EmpruntRepository;
+import fr.bookHub.livre.LivreRepository;
+import fr.bookHub.utilisateur.UtilisateurRepository;
 import jakarta.persistence.EntityNotFoundException;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;

@@ -1,9 +1,10 @@
 package fr.bookHub.bll;
 
-import fr.bookHub.bo.Categorie;
-import fr.bookHub.bo.Livre;
-import fr.bookHub.dal.CategorieRepository;
-import fr.bookHub.dal.LivreRepository;
+import fr.bookHub.categorie.Categorie;
+import fr.bookHub.livre.Livre;
+import fr.bookHub.categorie.CategorieRepository;
+import fr.bookHub.livre.LivreRepository;
+import fr.bookHub.livre.LivreServiceImpl;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;

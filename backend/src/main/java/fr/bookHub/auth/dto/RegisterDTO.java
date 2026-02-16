@@ -1,7 +1,7 @@
 package fr.bookHub.auth.dto;
 
-import fr.bookHub.bo.Utilisateur;
-import fr.bookHub.util.AppConstants;
+import fr.bookHub.utilisateur.Utilisateur;
+import fr.bookHub.common.util.AppConstants;
 import jakarta.validation.constraints.*;
 
 public record RegisterDTO(

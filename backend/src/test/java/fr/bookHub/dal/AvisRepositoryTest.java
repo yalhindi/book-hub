@@ -1,7 +1,12 @@
 package fr.bookHub.dal;
 
-import fr.bookHub.bo.*;
-import fr.bookHub.bo.enums.NomRole;
+import fr.bookHub.avis.Avis;
+import fr.bookHub.avis.AvisRepository;
+import fr.bookHub.categorie.Categorie;
+import fr.bookHub.role.NomRole;
+import fr.bookHub.livre.Livre;
+import fr.bookHub.role.Role;
+import fr.bookHub.utilisateur.Utilisateur;
 import jakarta.persistence.EntityManager;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
