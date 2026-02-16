@@ -25,9 +25,4 @@ export class DashboardComponent implements OnInit {
             }
         });
     }
-
-    logoutButton(): void {
-        this.authService.logout();
-         console.log('logout')
-    }
 }
