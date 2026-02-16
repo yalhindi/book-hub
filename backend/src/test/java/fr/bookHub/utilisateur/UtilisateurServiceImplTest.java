@@ -1,11 +1,8 @@
-package fr.bookHub.bll;
+package fr.bookHub.utilisateur;
 
 import fr.bookHub.role.Role;
 import fr.bookHub.role.RoleService;
-import fr.bookHub.utilisateur.Utilisateur;
 import fr.bookHub.role.NomRole;
-import fr.bookHub.utilisateur.UtilisateurRepository;
-import fr.bookHub.utilisateur.UtilisateurServiceImpl;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;

@@ -1,10 +1,7 @@
-package fr.bookHub.dal;
+package fr.bookHub.reservation;
 
 import fr.bookHub.categorie.Categorie;
-import fr.bookHub.reservation.Reservation;
-import fr.bookHub.reservation.ReservationRepository;
 import fr.bookHub.role.NomRole;
-import fr.bookHub.reservation.StatutReservation;
 import fr.bookHub.livre.Livre;
 import fr.bookHub.role.Role;
 import fr.bookHub.utilisateur.Utilisateur;

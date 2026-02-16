@@ -1,8 +1,5 @@
-package fr.bookHub.bll;
+package fr.bookHub.avis;
 
-import fr.bookHub.avis.Avis;
-import fr.bookHub.avis.AvisRepository;
-import fr.bookHub.avis.AvisServiceImpl;
 import fr.bookHub.categorie.Categorie;
 import fr.bookHub.role.NomRole;
 import fr.bookHub.livre.Livre;

@@ -1,10 +1,7 @@
-package fr.bookHub.dal;
+package fr.bookHub.emprunt;
 
 import fr.bookHub.categorie.Categorie;
-import fr.bookHub.emprunt.Emprunt;
-import fr.bookHub.emprunt.EmpruntRepository;
 import fr.bookHub.role.NomRole;
-import fr.bookHub.emprunt.StatutEmprunt;
 import fr.bookHub.livre.Livre;
 import fr.bookHub.role.Role;
 import fr.bookHub.utilisateur.Utilisateur;

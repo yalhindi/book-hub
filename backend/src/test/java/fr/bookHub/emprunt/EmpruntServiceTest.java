@@ -1,13 +1,9 @@
-package fr.bookHub.bll;
+package fr.bookHub.emprunt;
 
-import fr.bookHub.emprunt.Emprunt;
-import fr.bookHub.emprunt.EmpruntServiceImpl;
 import fr.bookHub.livre.Livre;
 import fr.bookHub.reservation.Reservation;
 import fr.bookHub.reservation.ReservationService;
 import fr.bookHub.utilisateur.Utilisateur;
-import fr.bookHub.emprunt.StatutEmprunt;
-import fr.bookHub.emprunt.EmpruntRepository;
 import fr.bookHub.livre.LivreRepository;
 import fr.bookHub.utilisateur.UtilisateurRepository;
 import jakarta.persistence.EntityNotFoundException;
@@ -28,7 +24,7 @@ import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.*;
 
 @ExtendWith(MockitoExtension.class)
-class EmpruntServiceImplTest {
+class EmpruntServiceTest {
 
     @Mock
     private EmpruntRepository empruntRepository;
