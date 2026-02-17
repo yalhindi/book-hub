@@ -7,7 +7,6 @@ import { tap } from 'rxjs/operators';
 import {AuthResponse} from "../models/auth-response.model";
 import {RegisterDTO} from "../models/register-dto.model";
 import {LoginDto} from "../models/login-dto.model";
-import {routes} from "../../app.routes";
 import {Router} from "@angular/router";
 
 @Injectable({ providedIn: 'root' })
