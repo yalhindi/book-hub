@@ -3,7 +3,7 @@ import { FormGroup, Validators, ReactiveFormsModule, FormControl } from '@angula
 import { CommonModule } from '@angular/common';
 import { RouterLink, Router } from '@angular/router';
 import { AuthService } from '../../../../core/services/auth.service';
-import { LoginDto } from '../../../../models/login-dto.model';
+import { LoginDto } from '../../../../core/models/login-dto.model';
 
 @Component({
     selector: 'app-login',

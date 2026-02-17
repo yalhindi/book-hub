@@ -3,7 +3,7 @@ import { FormGroup, Validators, ReactiveFormsModule, FormControl, AbstractContro
 import { CommonModule, NgIf } from '@angular/common';
 import {  Router } from '@angular/router';
 import { AuthService } from '../../../../core/services/auth.service';
-import { RegisterDTO } from '../../../../models/register-dto.model';
+import { RegisterDTO } from '../../../../core/models/register-dto.model';
 
 @Component({
     selector: 'app-register',

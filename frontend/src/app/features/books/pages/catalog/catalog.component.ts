@@ -2,7 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { HeaderComponent } from '../../../../shared/components/header/header.component';
-import { CatalogService, PageResponse, LivreDto, CategorieDto } from '../../../../services/catalog.service';
+import { CatalogService, PageResponse, LivreDto, CategorieDto } from '../../../../core/services/catalog.service';
 
 type SortMode = 'RECENT' | 'TITLE_ASC' | 'TITLE_DESC' | 'AUTHOR_ASC' | 'AUTHOR_DESC';
 

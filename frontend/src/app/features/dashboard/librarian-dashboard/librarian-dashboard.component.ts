@@ -1,10 +1,10 @@
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
-import { LivreService } from '../../../services/livre.service';
-import { Livre } from '../../../models/livre.model';
-import {CategorieService} from "../../../services/categorie.service";
-import {Categorie} from "../../../models/categorie.model";
+import { LivreService } from '../../../core/services/livre.service';
+import { Livre } from '../../../core/models/livre.model';
+import {CategorieService} from "../../../core/services/categorie.service";
+import {Categorie} from "../../../core/models/categorie.model";
 
 @Component({
     selector: 'app-librarian-dashboard',
