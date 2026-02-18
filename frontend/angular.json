@@ -3,7 +3,7 @@
   "version": 1,
   "newProjectRoot": "projects",
   "projects": {
-    "mon-app": {
+    "book-hub-front": {
       "projectType": "application",
       "schematics": {
         "@schematics/angular:component": {
@@ -39,7 +39,7 @@
         "build": {
           "builder": "@angular-devkit/build-angular:application",
           "options": {
-            "outputPath": "dist/mon-app",
+            "outputPath": "dist/book-hub-front",
             "index": "src/index.html",
             "browser": "src/main.ts",
             "polyfills": [
@@ -88,12 +88,15 @@
         },
         "serve": {
           "builder": "@angular-devkit/build-angular:dev-server",
+          "options": {
+            "proxyConfig": "proxy.conf.json"
+          },
           "configurations": {
             "production": {
-              "buildTarget": "mon-app:build:production"
+              "buildTarget": "book-hub-front:build:production"
             },
             "development": {
-              "buildTarget": "mon-app:build:development"
+              "buildTarget": "book-hub-front:build:development"
             }
           },
           "defaultConfiguration": "development"

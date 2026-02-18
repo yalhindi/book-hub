@@ -13,15 +13,22 @@
 * **Tools:** Angular CLI, RxJS
 
 ## Configuration
-The application uses a proxy.conf.json file to redirect API calls to the backend server (default: http://localhost:8080) during development.
+The application is configured to automatically use `proxy.conf.json` to redirect API calls to the backend server (default: http://localhost:8080) during development.
 
 ## Getting Started
 
-### Development Server
-To start the application with the API proxy configuration:
+### Installation
+Install the project dependencies (required before running the app):
 
 ```bash
-ng serve --proxy-config proxy.conf.json
+npm install
+```
+
+### Development Server
+To start the application (the API proxy is enabled automatically):
+
+```bash
+ng serve
 ```
 The application will be available at: http://localhost:4200/
 
